@@ -212,13 +212,16 @@ def main():
     ids = {n: i for i, n in enumerate(road_list)}
     rows_nodes = [(ids[n], f"K{ids[n]:02d}", *coord[n]) for n in road_list]
     rows_edges = []
-    done = set()
+    written_both = set()   # "cift" olarak yazılan çiftler; ters yönleri ayrıca yazılmaz
     for (u, v), d in sorted(edges.items(), key=lambda kv: (ids[kv[0][0]], ids[kv[0][1]])):
-        if (v, u) in done:
+        if (v, u) in written_both:
             continue
+        # Ters yön aynı uzunluktaysa tek satırda "cift"; farklı uzunluktaysa
+        # (ayrı şeritli gidiş-dönüş) iki ayrı "tek" satır yazılır.
         both = (v, u) in edges and abs(edges[(v, u)] - d) < 1e-6
         rows_edges.append((ids[u], ids[v], max(1, round(d)), "cift" if both else "tek"))
-        done.add((u, v))
+        if both:
+            written_both.add((u, v))
     next_id = len(road_list)
     for name, c in named_pois:
         nearest = min(road_list, key=lambda n: haversine(c, coord[n]))

@@ -157,6 +157,17 @@ class TestShortestPaths(unittest.TestCase):
             self.assertEqual(dist, [0, 5, INF])
 
 
+class TestCampusNetwork(unittest.TestCase):
+    def test_every_node_reaches_every_node(self):
+        """Uygulama çizgesi güçlü bağlı olmalı: her düğümden her düğüme yol var."""
+        from campus import load_network
+        names, _, adj = load_network()
+        self.assertGreaterEqual(len(names), 20)
+        self.assertGreaterEqual(edge_count(adj), 40)
+        for s in range(len(adj)):
+            self.assertNotIn(INF, dijkstra_heap(adj, s)[0])
+
+
 class TestNegativeWeights(unittest.TestCase):
     # A=0, B=1, C=2, D=3;  C -> B ağırlığı -2 (bkz. negative_example.py)
     ADJ = [[(1, 2), (2, 3)], [(3, 2)], [(1, -2)], []]

@@ -37,6 +37,7 @@ kaynak,hedef,mesafe_m,yon
 26,24,13,tek
 27,26,93,tek
 27,28,52,tek
+28,27,49,tek
 29,28,31,tek
 29,30,11,cift
 30,31,8,tek
@@ -114,6 +115,7 @@ kaynak,hedef,mesafe_m,yon
 85,86,5,cift
 86,88,89,cift
 87,67,265,tek
+87,75,66,tek
 89,77,9,cift
 90,70,10,cift
 91,10,25,cift
