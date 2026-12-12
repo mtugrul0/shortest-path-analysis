@@ -26,7 +26,7 @@ Algoritma Analizi ve Tasarımı dersi, Bilgisayar Mühendisliği, Güz 2026.
   <img src="results/sure_yogun.png" width="48%" alt="Yoğun çizgelerde süre - V grafiği">
 </p>
 
-Tüm tablolar `results/summary.csv` dosyasında, ayrıntılı analiz ve yorumlar `rapor/AA_Proje_Raporu.docx` raporundadır.
+Tüm tablolar `results/summary.csv` dosyasında, ayrıntılı analiz ve yorumlar `rapor/AA_Proje_Raporu.pdf` raporundadır.
 
 ## Uygulama: Bilişim Vadisi yol ağı
 
